@@ -4,22 +4,24 @@ module.exports.productCreateSrv = async (data) => {
   return await productModel.create(data);
 };
 
-module.exports.productFetchOneSrv = async (email) => {
-  return await productModel.findOne({ email });
+module.exports.productFetchOneSrv = async (productName, userId) => {
+  return await productModel.findOne({ productName, userId });
 };
 
-module.exports.productFetchOneSrvWithID = async (id) => {
-  return await productModel.findById(id);
+module.exports.productFetchOneSrvWithID = async (id, userId) => {
+  return await productModel.findOne({ _id: id, userId });
 };
 
-module.exports.productsFetchSrv = async () => {
-  return await productModel.find();
+module.exports.productsFetchSrv = async (userId) => {
+  return await productModel.find({ userId });
 };
 
-module.exports.productUpdateSrv = async (id, data) => {
-  return await productModel.findByIdAndUpdate(id, data, { new: true });
+module.exports.productUpdateSrv = async (id, userId, data) => {
+  return await productModel.findOneAndUpdate({ _id: id, userId }, data, {
+    new: true,
+  });
 };
 
-module.exports.productDeleteSrv = async (id) => {
-  return await productModel.findByIdAndDelete(id);
+module.exports.productDeleteSrv = async (id, userId) => {
+  return await productModel.findOneAndDelete({ _id: id, userId });
 };
